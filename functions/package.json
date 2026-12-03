@@ -1,6 +1,6 @@
 {
   "name": "skycare-yxl-functions",
-  "description": "Nightly cleanups for YXL: delivered cargo and done one-time tasks (see index.js and the procedure video maker (procvideo.js)",
+  "description": "YXL cloud jobs: nightly cleanups, the procedure video maker, car alerts and damage notifications",
   "private": true,
   "main": "index.js",
   "engines": {
@@ -11,6 +11,7 @@
     "firebase-functions": "^6.1.0",
     "@google-cloud/text-to-speech": "^7.2.0",
     "@ffmpeg-installer/ffmpeg": "^1.1.0",
-    "@expo-google-fonts/inter": "^0.4.2"
+    "@expo-google-fonts/inter": "^0.4.2",
+    "web-push": "^3.6.7"
   }
 }

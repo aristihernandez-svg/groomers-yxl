@@ -69,4 +69,6 @@ if (!process.env.CARGO_CLEANUP_TEST) {
     () => cleanDoneOneTime(getFirestore(), Date.now(), m => logger.info(m)));
   // "✨ Create video with AI" on a procedure: voice + video maker (see procvideo.js)
   exports.makeProcVideo = require('./procvideo').makeProcVideoFunction();
+  // car alerts (11 AM / 4 PM) and damage-report notifications (see notify.js)
+  Object.assign(exports, require('./notify').makeNotifyFunctions());
 }
