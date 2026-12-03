@@ -22,7 +22,7 @@ const BASE_CONFIG = {
     messagingSenderId: "1014551050381",
     appId: "1:1014551050381:web:8eb65782892a80c53c0ac4"
   },
-  vapidPublicKey: "BDSgat8oU57pQUCVvCBBnGFLynP6cjFxbgErTGHFd2zq4vlzQc1kixFP9l82xzdo69UHAbGLiW871AhrGlsNIQc",
+  vapidPublicKey: "BPMaLzUgDSCfM1ZIN1Gi9twit7NjTuFt1EXcObJBYxwt1UyV5X1GdyoisGaBRfB1JOMMr2zTRASQf1YAa5syy2I",
   // Matching private key is NOT here — it lives only as the GitHub Actions secret
   // VAPID_PRIVATE_KEY_YXL in the groomers-ykf repo, used by the fleet arrival job.
 
