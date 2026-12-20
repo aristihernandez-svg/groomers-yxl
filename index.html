@@ -1382,6 +1382,83 @@ body::before{
 .btxt{font-size:14px;color:var(--t1);line-height:1.4;flex:1;font-weight:600}
 .bdel{color:var(--t4);font-size:16px;padding:2px 8px;cursor:pointer}
 
+/* COLD WEATHER CORRECTIONS (Bored Board tile + screen) */
+.cw-tile{display:flex;align-items:center;gap:16px;margin:14px 12px 4px;padding:22px 18px;border-radius:18px;cursor:pointer;color:#fff;
+  background:radial-gradient(120% 140% at 100% 0%,#7fd3ff 0%,rgba(127,211,255,0) 55%),linear-gradient(135deg,#0b4f8a 0%,#0a7cc2 55%,#3fb6f0 100%);
+  box-shadow:0 8px 24px rgba(10,90,160,.35);border:1px solid rgba(255,255,255,.25);position:relative;overflow:hidden}
+.cw-tile:active{transform:scale(.985)}
+.cw-tile svg.cw-flake{flex:none;width:64px;height:64px;filter:drop-shadow(0 2px 6px rgba(0,0,0,.25))}
+.cw-tile svg.cw-bg{position:absolute;right:-26px;bottom:-34px;width:150px;height:150px;opacity:.13}
+.cw-tile h3{margin:0;font-size:22px;line-height:1.1;font-weight:800;letter-spacing:-.2px}
+.cw-tile p{margin:5px 0 0;font-size:13px;line-height:1.35;opacity:.92}
+.cw-tile .cw-go{margin-left:auto;flex:none;font-size:28px;opacity:.85}
+/* Screen = design A ("Big answer"): published small, altitude to fly huge */
+.cw{--cw-fly:#7FD3FF;--cw-bar:#2A3A5E;padding:14px 16px 100px;color:var(--t1);max-width:720px;margin:0 auto;display:flex;flex-direction:column;gap:12px}
+[data-theme="premium-day"] .cw,[data-theme="standard-day"] .cw{--cw-fly:#0A66C2;--cw-bar:#C5D0E4}
+.cw-num{font-family:'Barlow Condensed','Arial Narrow',sans-serif;font-weight:700;font-variant-numeric:tabular-nums;line-height:1}
+.cw-top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:10px}
+.cw-box{background:var(--bg2);border:1px solid var(--border);border-radius:16px;padding:12px 14px;min-width:0}
+.cw-lbl{display:flex;justify-content:space-between;align-items:center;font-size:12px;font-weight:600;color:var(--t2)}
+.cw-lbl button{border:0;background:none;color:var(--cw-fly);font-size:13px;font-weight:700;padding:0 2px;min-height:28px;cursor:pointer}
+.cw-big{width:100%;min-width:0;border:0;background:transparent;color:var(--t1);font-size:32px;padding:0;margin-top:4px;outline-offset:3px}
+.cw-big::placeholder{color:var(--t4,var(--t2));opacity:.6}
+.cw-unit{display:flex;align-items:baseline;gap:4px}.cw-unit .cw-big{width:5.2ch;flex:none}.cw-unit span{font-size:15px;color:var(--t2);font-weight:600}
+.cw-tmp{display:grid;grid-template-columns:42px minmax(0,1fr) 42px;gap:4px;align-items:center;margin-top:4px}
+.cw-tmp button{width:42px;height:44px;border-radius:12px;border:1px solid var(--cw-bar);background:var(--bg3);color:var(--t1);font-size:24px;padding:0;cursor:pointer}
+.cw-tmp .cw-big{margin:0;text-align:center;color:var(--cw-fly)}
+.cw-sub{font-size:12px;color:var(--t2);margin-top:3px}
+.cw-st{display:flex;align-items:center;gap:10px;border-radius:14px;padding:10px 14px;border:1px solid var(--border);background:var(--bg2)}
+.cw-st i{width:10px;height:10px;border-radius:50%;flex:none;background:var(--t2)}
+.cw-st b{display:block;font-size:15px;font-weight:800}
+.cw-st small{display:block;font-size:12px;color:var(--t2);margin-top:1px}
+.cw-st.req{background:rgba(239,68,68,.13);border-color:rgba(239,68,68,.5)}.cw-st.req i{background:#EF4444}.cw-st.req b{color:#F87171}
+.cw-st.disc{background:rgba(245,158,11,.13);border-color:rgba(245,158,11,.5)}.cw-st.disc i{background:#F59E0B}.cw-st.disc b{color:#F59E0B}
+.cw-st.none{background:rgba(34,197,94,.12);border-color:rgba(34,197,94,.45)}.cw-st.none i{background:#22C55E}.cw-st.none b{color:#22C55E}
+[data-theme="premium-day"] .cw-st.req b,[data-theme="standard-day"] .cw-st.req b{color:#B91C1C}
+[data-theme="premium-day"] .cw-st.disc b,[data-theme="standard-day"] .cw-st.disc b{color:#92400E}
+[data-theme="premium-day"] .cw-st.none b,[data-theme="standard-day"] .cw-st.none b{color:#15803D}
+.cw-lh{display:flex;justify-content:space-between;align-items:baseline;font-size:13px;font-weight:700;color:var(--t2);margin-top:4px}
+.cw-lh span:last-child{font-weight:500;font-size:12px}
+.cw-list{display:flex;flex-direction:column;gap:8px}
+.cw-row{background:var(--bg2);border:1px solid var(--border);border-radius:14px;overflow:hidden}
+.cw-row.min{border:2px solid var(--cw-fly)}
+.cw-sum{display:flex;align-items:center;gap:10px;width:100%;min-height:62px;padding:10px 14px;border:0;background:none;color:var(--t1);text-align:left;cursor:pointer;font:inherit}
+.cw-sum .cw-nm{font-size:14px;font-weight:700}
+.cw-row.min .cw-nm{color:var(--cw-fly);font-weight:800}
+.cw-sum .cw-pb{font-size:13px;color:var(--t2);margin-top:1px}
+.cw-sum .cw-fl{margin-left:auto;font-size:40px;color:var(--cw-fly)}
+.cw-row.min .cw-fl{font-size:48px;color:var(--t1)}
+.cw-sum .cw-fl.cw-dash{color:var(--t2);font-size:30px}
+.cw-ed{display:none;padding:0 14px 12px;border-top:1px solid var(--border)}
+.cw-row.open .cw-ed{display:block}
+.cw-edr{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,120px);gap:8px;margin-top:10px}
+.cw-ed select,.cw-ed input{width:100%;min-height:46px;padding:8px 12px;border-radius:10px;border:1px solid var(--cw-bar);background:var(--bg);color:var(--t1);font-size:16px}
+.cw-ed input{font-family:'Barlow Condensed','Arial Narrow',sans-serif;font-size:24px;font-weight:700}
+.cw-how{font-size:12px;color:var(--t2);margin-top:8px;line-height:1.45}
+.cw-how em{color:#F59E0B;font-style:normal;font-weight:700}
+.cw-edb{display:flex;gap:8px;margin-top:10px}
+.cw-edb button{flex:1;min-height:44px;border-radius:10px;border:1px solid var(--cw-bar);background:var(--bg);color:var(--t1);font-size:15px;font-weight:700;cursor:pointer}
+.cw-edb .cw-rm{color:#EF4444}
+.cw-act{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:4px}
+.cw-act button{height:52px;border-radius:14px;border:1px solid var(--cw-bar);background:var(--bg2);color:var(--t1);font-size:16px;font-weight:700;cursor:pointer}
+.cw-act .cw-pri{background:#0A7CC2;border-color:#0A7CC2;color:#fff}
+.cw-mini{display:flex;justify-content:center;gap:18px}
+.cw-mini button{border:0;background:none;color:var(--t2);font-size:13px;font-weight:600;min-height:36px;cursor:pointer;text-decoration:underline}
+.cw-card{background:var(--bg2);border:1px solid var(--border);border-radius:16px;padding:14px}
+.cw-card h4{margin:0 0 8px;font-size:17px;font-weight:800}
+.cw-note{font-size:12px;color:var(--t2);line-height:1.45;margin:8px 0 0}
+.cw-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.cw table{border-collapse:collapse;width:100%;min-width:560px;font-size:13px;font-variant-numeric:tabular-nums}
+.cw th,.cw td{padding:7px 4px;text-align:center;border:1px solid var(--border)}
+.cw thead th{background:var(--bg3);font-weight:700}
+.cw tbody th{background:var(--bg3);white-space:nowrap;position:sticky;left:0}
+.cw td.hc,.cw th.hc,.cw tr.hr th,.cw tr.hr td{background:rgba(10,155,230,.18)}
+.cw tr.hr td.hc{background:#0a9be6;color:#fff;font-weight:800}
+.cw ul,.cw ol{margin:0;padding-left:20px;font-size:14px;line-height:1.45}
+.cw li{margin-bottom:6px}
+@media(max-width:360px){.cw-sum .cw-fl{font-size:34px}.cw-row.min .cw-fl{font-size:40px}.cw-big{font-size:28px}}
+
+
 /* WEEK */
 .week-list{padding:0;display:flex;flex-direction:column;gap:0}
 
@@ -3163,7 +3240,7 @@ function goTab(id) {
   // Reset all sub-navigation so returning to a tab always starts at the top level
   S.auditsView=false; S.procView=null; S.crewCarsView=null;
   S.crewCarsFromAudits=false; S.flightDropdown=null; S.pastAuditView=null;
-  S.auditTileView=null; S.acAuditView=null; S.acAuditReg=null; S.acAuditType=null; S.acVersionsView=false; S.acCustomTypeView=null; S.crewHouseView=false; S.hangarView=false; S.msdsView=false; S.parkingView=false; S.ykfBaseView=false; S.recordsView=false;
+  S.auditTileView=null; S.acAuditView=null; S.acAuditReg=null; S.acAuditType=null; S.acVersionsView=false; S.acCustomTypeView=null; S.crewHouseView=false; S.hangarView=false; S.msdsView=false; S.parkingView=false; S.ykfBaseView=false; S.recordsView=false; S.coldView=false;
   document.querySelectorAll('.nb').forEach(b=>b.classList.remove('on'));
   document.getElementById('nb-'+id)?.classList.add('on');
   closeMoreSheet(); syncMoreBtn();
@@ -4484,6 +4561,7 @@ function slideBack(fn) {
 }
 
 function handleSwipeBack() {
+  if(S.coldView) { slideBack(closeColdCorr); return true; }
   if(S.pastAuditView !== null) { slideBack(()=>{ S.pastAuditView=null; S.crewCarsView='list'; render(); }); return true; }
   if(S.crewCarsView && S.crewCarsView !== 'list') { slideBack(backToCarList); return true; }
   if(S.crewHouseView) { slideBack(()=>{ S.crewHouseView=false; render(); }); return true; }
@@ -13745,10 +13823,11 @@ function renderContactsList(q) {
 
 // ── FLIGHTAWARE IN-APP ───────────────────────────────────────
 function renderBored(el) {
+  if(S.coldView) { renderColdCorr(el); return; }
   setBar({title:'Side Quests'});
   showFab(openAddBored);
   if(!S.bored.length) {
-    el.innerHTML=`<div class="empty"><div class="empty-icon">💡</div>
+    el.innerHTML=coldTileHTML()+`<div class="empty"><div class="empty-icon">💡</div>
       <p>No side quests yet. Tap + to add one.</p></div>`; return;
   }
 
@@ -13762,7 +13841,7 @@ function renderBored(el) {
   ];
   const FOLD = 24; // px
 
-  let html = `<div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;padding:14px 12px 90px">`;
+  let html = coldTileHTML() + `<div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;padding:14px 12px 90px">`;
 
   S.bored.forEach((b, i) => {
     const {bg, fold} = noteColors[i % noteColors.length];
@@ -13798,6 +13877,256 @@ function renderBored(el) {
   html += `</div>`;
   el.innerHTML = html;
 }
+
+// ── COLD WEATHER CORRECTIONS ─────────────────────────────────────
+// Big tile at the top of the Side Quests board → a screen with the CAP GEN altitude correction chart,
+// a calculator and the rules. Everything is in this file, so it works offline like the rest of the app.
+// Method (CAP GEN example): interpolate by height above the altimeter-setting source; between chart
+// temperatures use the colder row; DA/MDA round up to the next 10 ft, other altitudes to the next 100 ft.
+const CW_H = [200,300,400,500,600,700,800,900,1000,1500,2000,3000,4000,5000];
+const CW_T = [10,0,-10,-20,-30,-40,-50];
+const CW_C = [
+  [null,null,null,null,null,null,null,null,20,30,40,60,80,100],
+  [20,20,30,30,40,40,50,50,60,90,120,170,230,290],
+  [20,30,40,50,60,70,80,90,100,150,200,290,390,490],
+  [30,50,60,70,90,100,120,130,140,210,280,430,570,710],
+  [40,60,80,100,120,130,150,170,190,280,380,570,760,950],
+  [50,80,100,120,150,170,190,220,240,360,480,720,970,1210],
+  [60,90,120,150,180,210,240,270,300,450,600,890,1190,1500]];
+const CW_TYPES = [['msa','MSA / TAA',100],['iaf','IAF / procedure turn',100],['int','Intermediate',100],['faf','FAF',100],
+  ['sd','Step-down fix',100],['da','DA',10],['mda','MDA straight-in',10],['cmda','Circling MDA',10],['ma','Missed approach / hold',100],['oth','Other',100]];
+const CW_MINS = ['da','mda','cmda'];
+const CW_EXAMPLE = {elev:'2262', temp:'-50', rows:[{type:'iaf',alt:'4000'},{type:'faf',alt:'3300'},{type:'mda',alt:'2840'},{type:'cmda',alt:'2840'}]};
+// Per-base settings (the same feature is copied into YAV and YXL with their own values)
+const CW_KEY = 'gyxl_coldcorr', CW_BACK = 'Side Quests', CW_ELEV_HINT = '1258';
+let CW = null, CW_uid = 0, CW_prev = null, CW_open = null;
+
+const CW_FLAKE = `<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><g>${[0,60,120].map(r=>`<g transform="rotate(${r} 32 32)"><path d="M32 6v52"/><path d="M24 12l8 7 8-7M24 52l8-7 8 7"/></g>`).join('')}</g><circle cx="32" cy="32" r="4" fill="currentColor" stroke="none"/></svg>`;
+
+function coldTileHTML() {
+  return `<div class="cw-tile" role="button" tabindex="0" onclick="openColdCorr()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openColdCorr();}">
+    ${CW_FLAKE.replace('<svg','<svg class="cw-flake" aria-hidden="true"')}
+    ${CW_FLAKE.replace('<svg','<svg class="cw-bg" aria-hidden="true"')}
+    <div><h3>Cold Weather Corrections</h3><p>CAP GEN altitude correction chart, calculator and rules · works offline</p></div>
+    <span class="cw-go" aria-hidden="true">›</span></div>`;
+}
+function openColdCorr() { haptic(); S.coldView = true; CW_open = null; const el=document.getElementById('content'); el.innerHTML=''; renderBored(el); el.scrollTop = 0; }
+function closeColdCorr() { S.coldView = false; renderBored(document.getElementById('content')); }
+
+function cwNum(s){ s=String(s??'').replace(/[−–]/g,'-').replace(/,/g,'').trim(); if(s===''||s==='-') return NaN; return Number(s); }
+function cwFmt(n){ return Math.round(n).toLocaleString('en-CA'); }
+function cwF1(n){ return (Math.round(n*10)/10).toFixed(1); }
+function cwType(k){ return CW_TYPES.find(t=>t[0]===k) || CW_TYPES[9]; }
+function cwRow(t){ if(t>10) return -1; for(let i=0;i<CW_T.length;i++) if(CW_T[i]<=t) return i; return -2; } // colder row; -2 = below −50
+function cwCorr(ri,h){
+  const v = CW_C[ri].map(x=>x??0);
+  if(h<=200) return {c:v[0], lo:0, hi:0, how:'under 200 ft HAA: 200 ft value used', flag:h<200 ? 'Below 200 ft HAA.' : ''};
+  if(h>=5000){ const s=(v[13]-v[12])/1000; return {c:v[13]+(h-5000)*s, lo:12, hi:13,
+    how: h>5000 ? `above 5,000 ft HAA, extrapolated ${v[13]} + (${cwFmt(h)} − 5000) × ${+s.toFixed(3)}` : '5,000 ft value', flag: h>5000 ? 'Outside the chart: verify.' : ''}; }
+  let j=0; while(CW_H[j+1]<=h) j++;
+  if(h===CW_H[j]) return {c:v[j], lo:j, hi:j, how:`${cwFmt(CW_H[j])} ft value`, flag:''};
+  const r=(v[j+1]-v[j])/(CW_H[j+1]-CW_H[j]);
+  return {c:v[j]+(h-CW_H[j])*r, lo:j, hi:j+1, how:`(${cwFmt(h)} − ${CW_H[j]}) × ${+r.toFixed(4)} + ${v[j]}`, flag:''};
+}
+function cwCeil(x,step){ return Math.ceil(x/step-1e-9)*step; }
+
+function cwLoad(d){
+  CW = {elev:String(d?.elev??''), temp:String(d?.temp??''), rows:(d?.rows||[]).map(r=>({id:++CW_uid, type:cwType(r.type)[0], alt:String(r.alt??'')}))};
+}
+function cwSave(){ try{ localStorage.setItem(CW_KEY, JSON.stringify({elev:CW.elev, temp:CW.temp, rows:CW.rows.map(r=>({type:r.type, alt:r.alt}))})); }catch(e){} }
+function cwInit(){
+  if(CW) return;
+  let saved=null; try{ saved=JSON.parse(localStorage.getItem(CW_KEY)||'null'); }catch(e){}
+  cwLoad(saved && Array.isArray(saved.rows) ? saved : CW_EXAMPLE);
+}
+
+function cwRowHTML(r){
+  const open = CW_open === r.id;
+  return `<div class="cw-row${CW_MINS.includes(r.type)?' min':''}${open?' open':''}" data-id="${r.id}">
+    <button type="button" class="cw-sum" data-act="tog" aria-expanded="${open}">
+      <span style="min-width:0"><span class="cw-nm" data-k="nm">${_hdEsc(cwType(r.type)[1])}</span><span class="cw-pb" data-k="pb" style="display:block"></span></span>
+      <span class="cw-fl cw-num" data-k="fly">–</span>
+    </button>
+    <div class="cw-ed">
+      <div class="cw-edr">
+        <select aria-label="Altitude type" data-f="type">${CW_TYPES.map(t=>`<option value="${t[0]}"${t[0]===r.type?' selected':''}>${t[1]}</option>`).join('')}</select>
+        <input type="text" inputmode="numeric" autocomplete="off" aria-label="Published altitude (ft)" placeholder="Chart alt" data-f="alt" value="${_hdEsc(r.alt)}">
+      </div>
+      <div class="cw-how" data-k="how"></div>
+      <div class="cw-edb"><button type="button" class="cw-rm" data-act="rm">Remove</button><button type="button" data-act="tog">Done</button></div>
+    </div></div>`;
+}
+
+function renderColdCorr(el){
+  setBar({title:'Cold Weather', back:CW_BACK, backFn:closeColdCorr});
+  const fab=document.getElementById('fab'); if(fab) fab.style.display='none';
+  cwInit();
+  // Live Bored Board updates redraw this tab: keep the screen (and whatever is being typed) as it is.
+  if(el.querySelector('#cwRoot')) return;
+  el.innerHTML = `<div class="cw" id="cwRoot">
+    <div class="cw-top">
+      <div class="cw-box">
+        <label class="cw-lbl" for="cwElev">Field elevation</label>
+        <div class="cw-unit"><input id="cwElev" class="cw-big cw-num" type="text" inputmode="numeric" autocomplete="off" placeholder="${CW_ELEV_HINT}" value="${_hdEsc(CW.elev)}"><span>ft</span></div>
+        <div class="cw-sub">Altimeter-setting source</div>
+      </div>
+      <div class="cw-box">
+        <div class="cw-lbl"><label for="cwTemp">Temperature °C</label><button type="button" data-act="tsign" aria-label="Change sign">±</button></div>
+        <div class="cw-tmp">
+          <button type="button" data-act="tdn" aria-label="One degree colder">−</button>
+          <input id="cwTemp" class="cw-big cw-num" type="text" inputmode="decimal" autocomplete="off" placeholder="−20" value="${_hdEsc(CW.temp)}">
+          <button type="button" data-act="tup" aria-label="One degree warmer">+</button>
+        </div>
+      </div>
+    </div>
+    <div class="cw-sub" id="cwIsa" style="margin:-4px 2px 0"></div>
+    <div class="cw-st" id="cwStatus" role="status"><i></i><span><b></b><small></small></span></div>
+    <div class="cw-lh"><span>PUBLISHED → FLY</span><span id="cwCount"></span></div>
+    <div class="cw-list" id="cwList">${CW.rows.map(cwRowHTML).join('')}</div>
+    <div class="cw-act">
+      <button type="button" class="cw-pri" data-act="add">+ Add altitude</button>
+      <button type="button" data-act="ref">Chart &amp; rules</button>
+    </div>
+    <div class="cw-mini"><button type="button" data-act="ex">Load CAP GEN example</button><button type="button" data-act="clr">Clear all</button></div>
+    <p class="cw-note" style="margin:0;text-align:center">Tap an altitude to edit it. Correcting a mandatory or missed-approach altitude? Tell ATC before the fix. Never correct ATC-assigned or vectoring altitudes.</p>
+    <div class="cw-card" id="cwRef">
+      <h4>Altitude correction chart</h4>
+      <div class="cw-note" style="margin:-2px 0 8px">Feet to add, by aerodrome temperature (°C) and height above the elevation of the altimeter setting source (ft). Cells used for the open or first altitude are highlighted.</div>
+      <div class="cw-scroll"><table id="cwChart"></table></div>
+      <p class="cw-note">Chart values are rounded up to the next 10 ft and are added to published minimum IFR altitudes. Use the temperature from the reporting station nearest the aircraft (normally the aerodrome).</p>
+    </div>
+    <div class="cw-card">
+      <h4>When to correct</h4>
+      <ul>
+        <li>Published minimum IFR altitudes (MSA/TAA, initial, intermediate, final and missed-approach segments, including the MDA/DA) must be adjusted when the surface temperature is much lower than standard.</li>
+        <li>General rule: start at <b>0 °C</b>. When the MDA/DA is <b>1,000 ft HAA or higher</b>, start at <b>+10 °C</b>.</li>
+        <li>At your discretion, correct whenever the aerodrome temperature is below ISA.</li>
+      </ul>
+    </div>
+    <div class="cw-card">
+      <h4>ATC</h4>
+      <ol>
+        <li>IFR assigned altitudes may be accepted or refused based on your assessment of temperature effect on obstacle clearance. Once accepted, don't correct them: "maintain 3000" means 3000.</li>
+        <li>Vectoring altitudes assigned by ATC are already temperature corrected.</li>
+        <li>When you correct a published mandatory altitude or missed-approach holding altitude, advise ATC before crossing the associated waypoint.</li>
+      </ol>
+      <p class="cw-note">This calculator: colder chart row between temperatures; 200 ft value below 200 ft HAA; above 5,000 ft HAA the 4,000–5,000 ft slope is extended and flagged; nothing calculated below −50 °C. DA/MDA round up to the next 10 ft, other altitudes to the next 100 ft (CAP GEN example). Personal aid: check against the current CAP GEN.</p>
+    </div>
+  </div>`;
+  const root = el.querySelector('#cwRoot');
+  root.addEventListener('input', cwOnInput);
+  root.addEventListener('change', cwOnInput);
+  root.addEventListener('click', cwOnClick);
+  root.addEventListener('focusin', cwAltFocus);
+  root.addEventListener('focusout', cwAltBlur);
+  if(CW_open!=null) cwSetOpen(CW_open);
+  cwCalc();
+}
+
+function cwOnInput(e){
+  const t=e.target;
+  if(t.id==='cwElev') CW.elev=t.value;
+  else if(t.id==='cwTemp') CW.temp=t.value;
+  else { const row=t.closest('.cw-row'); const r=row && CW.rows.find(x=>String(x.id)===row.dataset.id); if(!r) return;
+    if(t.dataset.f==='type'){ r.type=t.value; row.classList.toggle('min', CW_MINS.includes(r.type)); row.querySelector('[data-k="nm"]').textContent=cwType(r.type)[1]; }
+    else if(t.dataset.f==='alt') r.alt = t.value==='' ? (t.dataset.prev ?? '') : t.value; } // emptied box keeps the old number until you type
+  cwCalc();
+}
+// Tapping a fix's altitude box empties it so the new number can be typed straight in. The old number stays
+// as a faint hint, and comes back if you leave the box without typing.
+function cwAltRow(t){ const row=t.closest('.cw-row'); return row && CW.rows.find(x=>String(x.id)===row.dataset.id); }
+function cwAltEmpty(t){ const r=cwAltRow(t); if(!r || 'prev' in t.dataset) return;
+  t.dataset.prev = r.alt; t.placeholder = r.alt || 'Chart alt'; t.value = ''; }
+function cwAltRestore(t){ const r=cwAltRow(t); if(!r) return;
+  if(t.value==='') t.value = r.alt;
+  t.placeholder = 'Chart alt'; delete t.dataset.prev; }
+function cwAltFocus(e){ if(e.target.dataset?.f==='alt') cwAltEmpty(e.target); }
+function cwAltBlur(e){ if(e.target.dataset?.f==='alt') cwAltRestore(e.target); }
+function cwSetOpen(id){
+  CW_open = id;
+  document.querySelectorAll('#cwList .cw-row').forEach(row=>{
+    const on = String(row.dataset.id)===String(id), inp=row.querySelector('input[data-f="alt"]');
+    if(inp){ if(on) cwAltEmpty(inp); else cwAltRestore(inp); } // an opened row's altitude box starts empty
+    row.classList.toggle('open', on);
+    row.querySelector('.cw-sum').setAttribute('aria-expanded', on);
+  });
+}
+function cwOnClick(e){
+  const b=e.target.closest('[data-act]'); if(!b) return;
+  const act=b.dataset.act, tempEl=document.getElementById('cwTemp');
+  if(act==='tdn'||act==='tup'){ let t=cwNum(CW.temp); t=isFinite(t)?Math.round(t)+(act==='tup'?1:-1):0; CW.temp=String(t); tempEl.value=CW.temp; }
+  else if(act==='tsign'){ const t=cwNum(CW.temp); CW.temp=isFinite(t)?String(-t):'-'; tempEl.value=CW.temp; tempEl.focus(); }
+  else if(act==='tog'){ const row=b.closest('.cw-row'); const id=Number(row.dataset.id); cwSetOpen(CW_open===id?null:id);
+    if(CW_open===id) row.querySelector('input[data-f="alt"]')?.focus(); }
+  else if(act==='add'){ const r={id:++CW_uid, type:CW.rows.length?'sd':'faf', alt:''}; CW.rows.push(r);
+    document.getElementById('cwList').insertAdjacentHTML('beforeend', cwRowHTML(r)); cwSetOpen(r.id);
+    document.querySelector(`.cw-row[data-id="${r.id}"] input[data-f="alt"]`)?.focus(); }
+  else if(act==='rm'){ const row=b.closest('.cw-row'); CW.rows=CW.rows.filter(x=>String(x.id)!==row.dataset.id); row.remove(); CW_open=null; }
+  else if(act==='ref'){ document.getElementById('cwRef')?.scrollIntoView({behavior:'smooth', block:'start'}); return; }
+  else if(act==='ex'||act==='clr'){
+    CW_prev = JSON.stringify({elev:CW.elev, temp:CW.temp, rows:CW.rows});
+    cwLoad(act==='ex' ? CW_EXAMPLE : {elev:'', temp:'', rows:[{type:'faf'},{type:'mda'},{type:'ma'}]});
+    CW_open = act==='clr' && CW.rows[0] ? CW.rows[0].id : null;
+    cwRedraw();
+    toastUndo(act==='ex' ? 'Example loaded: 2262 ft, −50 °C' : 'Cleared', ()=>{ if(CW_prev){ cwLoad(JSON.parse(CW_prev)); CW_prev=null; CW_open=null; cwRedraw(); } });
+    return;
+  }
+  haptic(); cwCalc();
+}
+function cwRedraw(){ const el=document.getElementById('content'); el.querySelector('#cwRoot')?.remove(); renderColdCorr(el); }
+
+function cwCalc(){
+  const root=document.getElementById('cwRoot'); if(!root) return;
+  const set=(box,k,t)=>{ const n=box.querySelector(`[data-k="${k}"]`); if(n) n.textContent=t; };
+  const e=cwNum(CW.elev), t=cwNum(CW.temp), hasE=isFinite(e), hasT=isFinite(t);
+  const isa = hasE ? 15-1.98*e/1000 : NaN;
+  document.getElementById('cwIsa').textContent = hasE ? `ISA at ${cwFmt(e)} ft: ${isa.toFixed(1)} °C` + (hasT ? ` · deviation ${t-isa>=0?'+':''}${(t-isa).toFixed(1)} °C` : '') : '';
+  const ri = hasT ? cwRow(t) : -3;
+  const minsHaa = CW.rows.filter(r=>CW_MINS.includes(r.type)).map(r=>cwNum(r.alt)-e).filter(isFinite);
+  const high = minsHaa.length>0 && Math.min(...minsHaa)>=1000;
+  const st=document.getElementById('cwStatus');
+  let cls='', head='Enter elevation and temperature', sub='Both are on the ATIS or METAR.';
+  if(hasE && hasT){
+    const minTxt = minsHaa.length ? (high ? 'MDA/DA 1,000 ft HAA or higher' : 'MDA/DA under 1,000 ft HAA') : 'add the DA/MDA to check the +10 °C rule';
+    if(t<-50){ cls='req'; head='Below −50 °C: outside the chart'; sub='No values are calculated. Use another approved method.'; }
+    else if(t<=(high?10:0)){ cls='req'; head='Correct your altitudes'; sub=`${high?'+10 °C':'0 °C'} or colder · ${minTxt}`; }
+    else if(t<isa){ cls='disc'; head='Optional: below ISA'; sub=`Your call${t>10?' (warmer than the chart)':''} · ${minTxt}`; }
+    else { cls='none'; head='No correction needed'; sub=`Warmer than ${high?'+10':'0'} °C and not below ISA`; }
+  }
+  st.className='cw-st '+cls; st.querySelector('b').textContent=head; st.querySelector('small').textContent=sub;
+  document.getElementById('cwCount').textContent = CW.rows.length===1 ? '1 altitude' : `${CW.rows.length} altitudes`;
+  let hl=null, hlOpen=null;
+  for(const r of CW.rows){
+    const box=root.querySelector(`.cw-row[data-id="${r.id}"]`); if(!box) continue;
+    const a=cwNum(r.alt), step=cwType(r.type)[2], fly=box.querySelector('[data-k="fly"]');
+    const tail = r.type==='ma' ? ' · tell ATC' : '';
+    const out=(f,pb,how)=>{ fly.textContent=f; fly.classList.toggle('cw-dash', f==='–'); set(box,'pb',pb); set(box,'how',how); };
+    if(!isFinite(a)){ out('–','Tap to enter the chart altitude',''); continue; }
+    if(!hasE){ out('–',`${cwFmt(a)} · enter field elevation`,''); continue; }
+    const h=a-e;
+    if(h<=0){ out('–',`${cwFmt(a)} · below field elevation`,'At or below the altimeter-source elevation: check the altitude.'); continue; }
+    if(!hasT){ out('–',`${cwFmt(a)} · enter temperature`,''); continue; }
+    if(ri===-2){ out('–',`${cwFmt(a)} · outside the chart`,'Below −50 °C: not calculated.'); continue; }
+    if(ri===-1){ out(cwFmt(a),`${cwFmt(a)} · no correction${tail}`,'Warmer than +10 °C: the chart gives no correction.'); continue; }
+    const c=cwCorr(ri,h);
+    if(!hl) hl={ri, lo:c.lo, hi:c.hi};
+    if(CW_open===r.id) hlOpen={ri, lo:c.lo, hi:c.hi};
+    const raw=a+c.c, f = c.c>0 ? cwCeil(raw,step) : a;
+    out(cwFmt(f), `${cwFmt(a)} · +${Math.round(c.c)} ft${tail}`, '');
+    const how=box.querySelector('[data-k="how"]');
+    how.textContent = `${cwFmt(h)} ft above the field. ${CW_T[ri]>0?'+':''}${CW_T[ri]} °C row${CW_T[ri]!==t?` (colder row for ${t} °C)`:''}: ${c.how} = ${cwF1(c.c)} ft → ${cwF1(raw)}, rounded up to the next ${step} ft. `;
+    const warn = c.flag || (ri===0 && h<1000 ? 'The +10 °C row is blank below 1,000 ft.' : '');
+    if(warn){ const em=document.createElement('em'); em.textContent=warn; how.append(em); }
+  }
+  hl = hlOpen || hl;
+  if(!hl && hasT && ri>=0) hl={ri, lo:-1, hi:-1};
+  const on=j=>hl && (j===hl.lo||j===hl.hi);
+  document.getElementById('cwChart').innerHTML =
+    `<thead><tr><th>°C</th>${CW_H.map((h,j)=>`<th class="${on(j)?'hc':''}">${h}</th>`).join('')}</tr></thead><tbody>` +
+    CW_C.map((row,i)=>`<tr class="${hl&&hl.ri===i?'hr':''}"><th>${CW_T[i]>0?'+':''}${CW_T[i]}</th>${row.map((v,j)=>`<td class="${on(j)?'hc':''}">${v??''}</td>`).join('')}</tr>`).join('') + '</tbody>';
+  cwSave();
+}
+
 
 // Side Quests: tapping a note asks first, both to mark it done and to reopen it.
 function toggleBoredById(id) {
