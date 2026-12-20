@@ -1,4 +1,4 @@
-const CACHE = 'skycare-yxl-v2';
+const CACHE = 'skycare-yxl-v3';
 const SHELL = ['./', './index.html', './manifest.json', './baseConfig.js'];
 
 self.addEventListener('install', e => {
